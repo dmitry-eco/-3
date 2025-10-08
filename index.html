@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание видеоигр: Закулисье игровой индустрии</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a2e;
+            color: #e6e6e6;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 3px solid #e94560;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b8b8b8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        section {
+            background-color: #16213e;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #e94560;
+        }
+        
+        h2 {
+            color: #e94560;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #0f3460;
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: #4cc9f0;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: #0f3460;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #1a5a9e;
+        }
+        
+        th {
+            background-color: #e94560;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #1a4a7a;
+        }
+        
+        .chart-container {
+            background-color: #0f3460;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .chart {
+            display: flex;
+            height: 300px;
+            align-items: flex-end;
+            justify-content: space-around;
+            margin-top: 1rem;
+        }
+        
+        .chart-bar {
+            width: 60px;
+            background: linear-gradient(to top, #e94560, #4cc9f0);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            padding-top: 10px;
+        }
+        
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .image-placeholder {
+            background: linear-gradient(135deg, #0f3460, #1a5a9e);
+            height: 200px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem 0;
+            color: #b8b8b8;
+            font-style: italic;
+            border: 2px dashed #4cc9f0;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 100%;
+            margin: 2rem 0;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #4cc9f0;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #e94560;
+            border: 4px solid #4cc9f0;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .left::after {
+            right: -10px;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: #0f3460;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        footer {
+            background-color: #0f3460;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-top: 3px solid #e94560;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .right {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎮 Закулисье игровой индустрии: Как создаются виртуальные миры</h1>
+        <p class="subtitle">Создание видеоигры — это сложный, многогранный процесс, объединяющий искусство и технологии. Это настоящее путешествие от мимолетной идеи до готового продукта, в который будут играть миллионы.</p>
+    </header>
+    
+    <main>
+        <section>
+            <h2>1. Фундамент: Этапы разработки игры</h2>
+            <p>Любая игра проходит через четкие стадии производства. Этот процесс можно визуализировать на диаграмме Ганта:</p>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Pre-Production</h3>
+                        <p><strong>Концепция & Идея</strong> (1 месяц)</p>
+                        <p><strong>Создание дизайн-документа</strong> (1.5 месяца)</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Production</h3>
+                        <p><strong>Прототипирование геймплея</strong> (2 месяца)</p>
+                        <p><strong>Создание контента</strong> (арт, звук) (4 месяца)</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Post-Production</h3>
+                        <p><strong>Альфа- и бета-тестирование</strong> (2 месяца)</p>
+                        <p><strong>Релиз и поддержка</strong> (3 месяца)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>2. Команда мечты: Кто создает игру?</h2>
+            <p>Над крупным проектом может работать от десятков до сотен специалистов. Вот ключевые роли:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Роль</th>
+                        <th>Основные обязанности</th>
+                        <th>Необходимые навыки</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Геймдизайнер</strong></td>
+                        <td>Придумывает правила, геймплей, баланс.</td>
+                        <td>Креативность, аналитическое мышление.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Программист</strong></td>
+                        <td>Пишет код, "оживляет" игру в движке.</td>
+                        <td>Знание языков (C++, C#), математика.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Художник</strong></td>
+                        <td>Создает визуальный стиль: персонажей, миры, интерфейсы.</td>
+                        <td>Владение Photoshop, ZBrush, 3Ds Max.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Звукорежиссер</strong></td>
+                        <td>Отвечает за саундтрек, звуковые эффекты, озвучку.</td>
+                        <td>Работа со звуковыми редакторами, музыкальная грамотность.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Продюсер</strong></td>
+                        <td>Управляет бюджетом, сроками и командой.</td>
+                        <td>Лидерство, организация, решение проблем.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section>
+            <h2>3. Движок — сердце игры: Выбор технологий</h2>
+            <p>Движок — это основа, на которой строится игра. Он отвечает за графику, физику, звук и многое другое. Вот распределение популярности движков в индустрии согласно опросам разработчиков (условные данные):</p>
+            
+            <h3>Популярность игровых движков (%)</h3>
+            
+            <div class="chart-container">
+                <div class="chart">
+                    <div class="chart-bar" style="height: 70%;">
+                        35%
+                        <div class="chart-label">Unreal Engine<br>(Крупные проекты)</div>
+                    </div>
+                    <div class="chart-bar" style="height: 50%;">
+                        25%
+                        <div class="chart-label">Unity<br>(Крупные проекты)</div>
+                    </div>
+                    <div class="chart-bar" style="height: 60%;">
+                        30%
+                        <div class="chart-label">In-House<br>(Крупные проекты)</div>
+                    </div>
+                    <div class="chart-bar" style="height: 20%;">
+                        10%
+                        <div class="chart-label">Прочие<br>(Крупные проекты)</div>
+                    </div>
+                </div>
+                
+                <div class="chart">
+                    <div class="chart-bar" style="height: 50%;">
+                        25%
+                        <div class="chart-label">Unreal Engine<br>(Инди-проекты)</div>
+                    </div>
+                    <div class="chart-bar" style="height: 110%;">
+                        55%
+                        <div class="chart-label">Unity<br>(Инди-проекты)</div>
+                    </div>
+                    <div class="chart-bar" style="height: 10%;">
+                        5%
+                        <div class="chart-label">In-House<br>(Инди-проекты)</div>
+                    </div>
+                    <div class="chart-bar" style="height: 30%;">
+                        15%
+                        <div class="chart-label">Прочие<br>(Инди-проекты)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <p><em>Unreal Engine</em> славится высокой графикой, <em>Unity</em> — простотой для новичков, а собственные движки дают полный контроль (как у CD Projekt Red с REDengine).</p>
+        </section>
+        
+        <section>
+            <h2>4. Бюджет и время: Цена воплощения идеи</h2>
+            <p>Стоимость и сроки создания игры могут различаться на порядки. В таблице ниже — усредненные данные для разных сегментов рынка.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тип проекта</th>
+                        <th>Пример</th>
+                        <th>Примерный бюджет</th>
+                        <th>Срок разработки</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Инди-игра (независимая)</strong></td>
+                        <td>Hollow Knight, Stardew Valley</td>
+                        <td>$50 тыс. - $5 млн</td>
+                        <td>1-3 года</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ААА-игра (блокбастер)</strong></td>
+                        <td>The Witcher 3, Cyberpunk 2077</td>
+                        <td>$50 млн - $300 млн+</td>
+                        <td>3-6+ лет</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Мобильная F2P-игра (Free-to-Play)</strong></td>
+                        <td>Candy Crush, Clash of Clans</td>
+                        <td>$100 тыс. - $10 млн</td>
+                        <td>6 месяцев - 2 года</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section>
+            <h2>5. Искусство и нарратив: Как истории становятся интерактивными?</h2>
+            <p>Создание визуала и сюжета — это отдельное искусство. Художники и сценаристы работают в тесной связке, чтобы мир выглядел целостным и живым.</p>
+            
+            <ul>
+                <li><strong>Концепт-арт:</strong> Рисунки, которые определяют визуальный стиль игры.</li>
+                <li><strong>Моделинг и текстурирование:</strong> Создание 3D-объектов и "окрашивание" их поверхностей.</li>
+                <li><strong>Раскадровка:</strong> Визуальный план для видеовставок, похожий на комикс.</li>
+                <li><strong>Написание диалогов:</strong> Проработка характеров и сюжетных поворотов.</li>
+            </ul>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Создание игры — это марафон, полный творческих вызовов и технических сложностей. Это результат совместного труда талантливых людей, которые превращают чистый лист в целые вселенные, готовые подарить игрокам незабываемые впечатления и эмоции. 🚀</p>
+    </footer>
+</body>
+</html>
